@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posts</title>
+</head>
+<body>
+
+{% for post in posts %}
+<h1>
+{{ post.id }}</h1>
+<h3>{{ post.name }}</h3>
+{% endfor %}
+
+<h1>I am coming from Home.html</h1>
+<a href="{{ url_for('about') }}">Link to go about page </a>
+
+</body>
+</html>
+
+{% endblock content %}

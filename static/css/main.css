@@ -1,0 +1,23 @@
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    padding: 15px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-title {
+    color: #263b50;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 50px;
+}
