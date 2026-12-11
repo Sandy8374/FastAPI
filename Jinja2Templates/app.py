@@ -56,3 +56,10 @@ def layout_page(request: Request):
         "layout.html",
         {}
     )
+
+@app.get("/posts/{post_id}")
+def posts(post_id : int):
+    return {
+        "post_id":post_id,
+        "type" : str(type(post_id))
+    }
