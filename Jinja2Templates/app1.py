@@ -1,6 +1,8 @@
-from fastapi import FastAPI , Request
+from fastapi import FastAPI , Request , HTTPException , Path
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from typing import Annotated
+
 app = FastAPI()
 
 @app.get("/")
@@ -20,7 +22,7 @@ def about(request: Request):
 user_list = [
     {"id":1 , "name":"sandeep"},
     {"id":2 , "name":"Sandy"},
-
+    {"id":3 , "name":"Rohit"}
 ]
 
 @app.get("/users")
@@ -51,4 +53,27 @@ def layout_page(request : Request):
         request,
         "home.html",
         {"user_list" : user_list}
+    )
+
+@app.get("/posts/{post_id}")
+def posts_page(request : Request , post_id: int):
+    return {
+        "url" : request.url,
+        "post_id":post_id,
+        "type_post_id":str(type(post_id))
+    }
+
+@app.get("/users/{user_no}")
+def post_no_page(request:Request , user_no : Annotated[int , Path(gt=0)]):
+    for user in user_list:
+        if user["id"] == user_no:
+            return templates.TemplateResponse(
+                    request=request,
+                    name="home.html",
+                    context={"user":user}
+            )
+    
+    raise HTTPException(
+        status_code=404,
+        detail="User not found"
     )
