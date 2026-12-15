@@ -1,10 +1,9 @@
 {% extends "layout.html" %}
 
 {% block content %}
- 
-<h1>Hello coming from Home.html</h1>
-<p> {{ users }} </p>
 
-<a href="{{ url_for('layout_page') }}"> Link for Layout Page </a>
+<h1> hello I am comging from Home.html inherited</h1>
+
+<a href="{{ url_for('about') }} "> Link for about page</a>
 
 {% endblock content %}
